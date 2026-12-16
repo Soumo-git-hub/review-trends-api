@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.npm-cache/
+.pnpm-store/
+coverage/
+*.log
+*.pdf
+.vscode/
+.idea/
+.DS_Store
+*.db

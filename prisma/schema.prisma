@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ReviewHistory {
+  id         BigInt   @id @default(autoincrement())
+  text       String?  @db.VarChar(10000)
+  stars      Int
+  reviewId   String   @map("review_id") @db.VarChar(255)
+  tone       String?  @db.VarChar(255)
+  sentiment  String?  @db.VarChar(255)
+  categoryId BigInt   @map("category_id")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(3)
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  @@index([reviewId, createdAt(sort: Desc), id(sort: Desc)])
+  @@map("review_history")
+}
+
+model Category {
+  id          BigInt          @id @default(autoincrement())
+  name        String          @unique @db.VarChar(255)
+  description String          @db.Text
+  reviews     ReviewHistory[]
+
+  @@map("category")
+}
+
+model AccessLog {
+  id   BigInt @id @default(autoincrement())
+  text String @db.VarChar(255)
+
+  @@map("access_log")
+}
